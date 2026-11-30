@@ -86,10 +86,22 @@ def render_posts(posts):
         open(os.path.join(ROOT, path), 'w', encoding='utf-8').write(out)
 
 
+def update_llms(posts):
+    """AI検索向け：llms.txt の「## 最近のよみもの（自動更新）」を、最新10本に書きかえる。"""
+    fp = os.path.join(ROOT, 'llms.txt')
+    if not os.path.exists(fp):
+        return
+    s = open(fp, encoding='utf-8').read()
+    s = re.split(r'\n## 最近のよみもの（自動更新）\n', s)[0].rstrip('\n')
+    s += '\n\n## 最近のよみもの（自動更新）\n' + ''.join(f'- [{p["title"]}]({BASE}{post_href(p)})\n' for p in posts[:10])
+    open(fp, 'w', encoding='utf-8').write(s)
+
+
 def main():
     if sys.argv[1] == '--rebuild':  # 記事を追加せず、全記事を作り直す（関連記事の更新など）
         posts = json.load(open(os.path.join(ROOT, 'data_posts.json'), encoding='utf-8'))
         render_posts(posts)
+        update_llms(posts)
         print('ok rebuild', len(posts), 'posts')
         return
     new = json.load(open(sys.argv[1], encoding='utf-8'))
@@ -103,6 +115,7 @@ def main():
     posts.sort(key=lambda p: p['date'], reverse=True)
     json.dump(posts, open(dp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     render_posts(posts)
+    update_llms(posts)
 
     def relist(fname, items, tweak=None):
         fp = os.path.join(ROOT, fname)
