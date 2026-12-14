@@ -21,6 +21,7 @@
 - [人気の焼き菓子](https://cafeandrestaurantpool-arch.github.io/allonsbien-nara/popular.html)
 - [はじめての方へ](https://cafeandrestaurantpool-arch.github.io/allonsbien-nara/first.html)
 - [奈良のお土産に](https://cafeandrestaurantpool-arch.github.io/allonsbien-nara/nara.html)
+- [シュトーレン](https://cafeandrestaurantpool-arch.github.io/allonsbien-nara/journal-stollen-online-advent-omoi-nara.html)：クリスマスまで少しずつ切って楽しむ、冬の焼き菓子
 - [オリジナルTシャツ](https://cafeandrestaurantpool-arch.github.io/allonsbien-nara/other.html)
 
 ## よみもの
